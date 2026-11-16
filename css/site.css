@@ -1,0 +1,75 @@
+/* Shared styles used by every page */
+
+/* The painting-filled box behind words (typing boxes, buttons, nav) */
+.hl {
+  background: url("../images/painting.jpg") center top / cover no-repeat;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .55);
+  /* keeps white text readable on the light painting */
+  padding: 0.15em 0.3em;
+  /* first number = extra height above/below the words */
+  border-radius: 6px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+a.hl {
+  text-decoration: none;
+  transition: filter .15s ease;
+}
+
+a.hl:hover,
+a.hl:focus-visible {
+  filter: brightness(0.85);
+}
+
+/* typing box: a fixed size that fits the longest phrase.
+   Every phrase is stacked invisibly in the same spot, so the box
+   is always as wide as the widest one. */
+.typebox {
+  display: inline-grid;
+  vertical-align: bottom;
+  text-align: left;
+  /* words type in from the left edge of the box */
+  padding: 0.05em 0.3em;
+}
+
+.typebox>span {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+}
+
+.typebox .sizer {
+  visibility: hidden;
+}
+
+/* blinking cursor (also on the invisible copies so it's counted in the width) */
+.typebox>span::after {
+  content: "";
+  display: inline-block;
+  width: 3px;
+  height: 0.9em;
+  margin-left: 4px;
+  vertical-align: -0.08em;
+  background: #fff;
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* top-left navigation on the inner pages */
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 18px;
+}
+
+/* the page you're on is slightly darker */
+.site-nav a[aria-current="page"] {
+  filter: brightness(0.8);
+}

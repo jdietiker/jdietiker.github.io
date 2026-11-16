@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Punch Bunch</title>
+  <style>
+    :root {
+      --page: #ecebe8;
+      --text: #3a3936;
+      --muted: #7a7873;
+      --chrome-top: #ececec;
+      --chrome-bottom: #dcdcdc;
+      --chrome-line: #b9b9b9;
+      --title: #4d4d4d;
+      --btn: #ffffff;
+      --btn-line: #cfcdc8;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --page: #1d1d1f;
+        --text: #e8e6e1;
+        --muted: #9a9892;
+        --chrome-top: #3a3a3c;
+        --chrome-bottom: #2f2f31;
+        --chrome-line: #111;
+        --title: #d0d0d0;
+        --btn: #2c2c2e;
+        --btn-line: #48484a;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --page: #1d1d1f;
+      --text: #e8e6e1;
+      --muted: #9a9892;
+      --chrome-top: #3a3a3c;
+      --chrome-bottom: #2f2f31;
+      --chrome-line: #111;
+      --title: #d0d0d0;
+      --btn: #2c2c2e;
+      --btn-line: #48484a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 24px 16px;
+      background: var(--page);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    /* macOS-style window */
+    .window {
+      width: 400px;
+      max-width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 0 0 0.5px rgba(0, 0, 0, .35), 0 20px 50px rgba(0, 0, 0, .28), 0 4px 12px rgba(0, 0, 0, .15);
+    }
+
+    .titlebar {
+      position: relative;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(var(--chrome-top), var(--chrome-bottom));
+      border-bottom: 1px solid var(--chrome-line);
+      user-select: none;
+    }
+
+    .lights {
+      position: absolute;
+      left: 10px;
+      top: 0;
+      bottom: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .light {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 0.5px solid rgba(0, 0, 0, .18);
+      display: grid;
+      place-items: center;
+      font-size: 9px;
+      line-height: 1;
+      font-weight: 700;
+      color: transparent;
+    }
+
+    .lights:hover .light {
+      color: rgba(0, 0, 0, .55);
+    }
+
+    .close {
+      background: #ff5f57;
+    }
+
+    .min {
+      background: #febc2e;
+    }
+
+    .max {
+      background: #28c840;
+    }
+
+    .title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--title);
+    }
+
+    canvas {
+      display: block;
+      width: 400px;
+      max-width: 100%;
+      aspect-ratio: 400 / 220;
+      cursor: pointer;
+      background: #888;
+    }
+
+    .new-card {
+      font: inherit;
+      font-size: 14px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--btn-line);
+      background: var(--btn);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .new-card:hover {
+      filter: brightness(0.96);
+    }
+
+    .hint {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="window" aria-label="punch bunch app window">
+    <div class="titlebar">
+      <div class="lights" aria-hidden="true">
+        <span class="light close">×</span>
+        <span class="light min">−</span>
+        <span class="light max">+</span>
+      </div>
+      <span class="title">punch bunch</span>
+    </div>
+    <canvas id="card" width="400" height="220" aria-label="punch card"></canvas>
+  </div>
+
+  <button class="new-card" id="new">New punch card</button>
+
+  <script>
+    // ---- settings ----
+    const W = 400, H = 220;
+    const GOALS = {
+      "drink water": "water.png",
+      "save money": "money.png",
+      "make dinner": "food.png",
+      "read a book": "book.png",
+      "clean house": "clean.png",
+      "wake up early": "time.png",
+      "no phone": "phone.png",
+      "gym": "gym.png",
+      "drink at home": "matcha.png",
+    };
+    const BACKGROUNDS = Array.from({ length: 13 }, (_, i) => `bg${String(i + 1).padStart(2, "0")}.jpg`);
+    const TEXT_Y = 45;
+    const ITEM_ROWS = [H - 120, H - 60], PER_ROW = 5, TILT = 8;  // tilt in degrees
+    const DOT_R = 18, DOT_COLOR = "#d3d3d3";
+    const UNDO_D = 23, UNDO_PAD = 4;
+    const UNDO_X = W - UNDO_PAD - Math.floor(UNDO_D / 2), UNDO_Y = H - UNDO_PAD - Math.floor(UNDO_D / 2);
+
+    // ---- canvas setup ----
+    const canvas = document.getElementById("card");
+    const ctx = canvas.getContext("2d");
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    ctx.scale(dpr, dpr);
+
+    // ---- image loading with a small cache ----
+    const cache = {};
+    function load(src) {
+      if (!cache[src]) {
+        cache[src] = new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = () => reject(new Error("Could not load " + src));
+          img.src = src;
+        });
+      }
+      return cache[src];
+    }
+
+    const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+    let card = null;   // the current punch card (everything needed to redraw it)
+    let dots = [];     // punches, in order, so undo can remove the last one
+
+    async function newCard() {
+      const goal = pick(Object.keys(GOALS));
+      const [bg, item, ...letters] = await Promise.all([
+        load("assets/backgrounds/" + pick(BACKGROUNDS)),
+        load("assets/items/" + GOALS[goal]),
+        ...[...goal].filter(c => c !== " ").map(c => load(`assets/letters/${c}.png`)),
+      ]);
+      card = { goal, bg, item, letters, tilts: Array.from({ length: PER_ROW * ITEM_ROWS.length }, () => (Math.random() * 2 - 1) * TILT) };
+      dots = [];
+      draw();
+    }
+
+    // same layout rules as write() in app.py
+    function drawText() {
+      const size0 = 1 / 3, space0 = 20, margin = 20;
+      const chars = [...card.goal];
+      let li = 0;
+      const glyphs = chars.map(c => (c === " " ? null : card.letters[li++]));
+      const full = glyphs.reduce((sum, g) => sum + (g ? g.naturalWidth : space0 / size0), 0);
+      const size = Math.min(size0, (W - 2 * margin) / full);
+      const space = Math.floor((space0 / size0) * size);
+      const sized = glyphs.map(g => g && { img: g, w: Math.floor(g.naturalWidth * size), h: Math.floor(g.naturalHeight * size) });
+      let x = Math.floor((W - sized.reduce((s, g) => s + (g ? g.w : space), 0)) / 2);
+      for (const g of sized) {
+        if (g) ctx.drawImage(g.img, x, TEXT_Y - g.h / 2, g.w, g.h);
+        x += g ? g.w : space;
+      }
+    }
+
+    // same layout rules as place_items() in app.py
+    function drawItems() {
+      const w = card.item.naturalWidth / 2, h = card.item.naturalHeight / 2;  // assets are 2x
+      const slot = W / PER_ROW;
+      let n = 0;
+      for (const y of ITEM_ROWS) {
+        for (let i = 0; i < PER_ROW; i++) {
+          ctx.save();
+          ctx.translate(Math.floor(slot * i + slot / 2), y);
+          ctx.rotate((-card.tilts[n++] * Math.PI) / 180);
+          ctx.drawImage(card.item, -w / 2, -h / 2, w, h);
+          ctx.restore();
+        }
+      }
+    }
+
+    function drawUndo() {
+      ctx.beginPath();
+      ctx.arc(UNDO_X, UNDO_Y, UNDO_D / 2, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(255, 255, 255, " + 90 / 255 + ")";
+      ctx.fill();
+      ctx.fillStyle = "#000";
+      ctx.font = '14px Helvetica, Arial, sans-serif';
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("↩", UNDO_X, UNDO_Y + 1);
+    }
+
+    function draw() {
+      if (!card) return;
+      ctx.clearRect(0, 0, W, H);
+      ctx.drawImage(card.bg, 0, 0, W, H);
+      drawText();
+      drawItems();
+      ctx.fillStyle = DOT_COLOR;
+      for (const d of dots) {
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, DOT_R, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      drawUndo();
+    }
+
+    // convert a click to card coordinates
+    function toCard(e) {
+      const r = canvas.getBoundingClientRect();
+      return { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H };
+    }
+    const onUndo = p => Math.hypot(p.x - UNDO_X, p.y - UNDO_Y) <= UNDO_D / 2;
+
+    canvas.addEventListener("click", e => {
+      if (!card) return;
+      const p = toCard(e);
+      if (onUndo(p)) dots.pop();
+      else dots.push(p);
+      draw();
+    });
+    canvas.addEventListener("mousemove", e => {
+      canvas.style.cursor = onUndo(toCard(e)) ? "pointer" : "crosshair";
+    });
+
+    document.getElementById("new").addEventListener("click", newCard);
+    newCard();
+  </script>
+</body>
+
+</html>

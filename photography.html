@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Photography</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Averia+Serif+Libre:ital,wght@0,300;0,400;0,700;1,400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+  <style>
+    body {
+      margin: 0;
+      overflow-x: clip;
+      padding: 40px 16px;
+      font-family: "Averia Serif Libre", Georgia, serif;
+      background: #f4f4f5;
+      color: #18181b;
+    }
+
+    .page-title {
+      margin: 48px 0 56px;
+      text-align: center;
+      font-size: 64px;
+    }
+
+    /* album */
+    .album {
+      max-width: 1100px;
+      margin: 0 auto 96px;
+    }
+
+    .album h2 {
+      margin: 0;
+      font-size: 40px;
+    }
+
+    .album .sub {
+      margin: 6px 0 20px;
+      font-size: 20px;
+      color: #52525b;
+    }
+
+    /* background */
+    .viewer {
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      padding: 28px 16px 16px;
+      box-sizing: border-box;
+      background: url("images/painting-dark.jpg") center / cover no-repeat;
+    }
+
+    .viewer:focus-visible {
+      outline: 3px solid #6d6aa8;
+      outline-offset: -3px;
+    }
+
+    .viewer-inner {
+      position: relative;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* big photo */
+    .stage {
+      height: clamp(300px, 62vh, 640px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stage img {
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 6px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .5);
+      transition: opacity .2s ease;
+    }
+
+    .stage img.fading {
+      opacity: 0;
+    }
+
+    /* left / right buttons */
+    .arrow {
+      position: absolute;
+      top: calc(clamp(300px, 62vh, 640px) / 2);
+      transform: translateY(-50%);
+      padding: 6px;
+      border: 0;
+      background: none;
+      cursor: pointer;
+      transition: transform .15s ease;
+    }
+
+    .arrow img {
+      display: block;
+      width: 96px;
+      height: auto;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .5));
+    }
+
+    .arrow:hover,
+    .arrow:focus-visible {
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .arrow:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+      border-radius: 8px;
+    }
+
+    .arrow.prev {
+      left: 0;
+    }
+
+    .arrow.next {
+      right: 0;
+    }
+
+    .count {
+      margin: 12px 0 10px;
+      text-align: center;
+      color: #e4e4e7;
+      font-size: 15px;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="site-nav" aria-label="Site">
+    <a class="hl" href="index.html">home</a>
+    <a class="hl" href="experience.html">experience</a>
+    <a class="hl" href="projects.html">projects</a>
+    <a class="hl" href="photography.html" aria-current="page">photography</a>
+  </nav>
+
+  <h1 class="page-title"><span class="hl typebox"><span id="typed">Photography</span></span></h1>
+
+  <section class="album">
+    <h2>Paris</h2>
+    <p class="sub">snapshots from my life while working in Paris!</p>
+    <div class="viewer" data-album="paris"></div>
+  </section>
+
+  <section class="album">
+    <h2>Nuuk</h2>
+    <p class="sub">my most unique day trip yet to Nuuk, Greenland!</p>
+    <div class="viewer" data-album="nuuk"></div>
+  </section>
+
+  <script src="js/photos.js"></script>
+  <script src="js/typer.js"></script>
+  <script>
+    startTyper("typed", ["Photography", "Travel"]);
+
+    // Build each gallery from photo list in js/photos.js
+    document.querySelectorAll(".viewer").forEach(viewer => {
+      const name = viewer.dataset.album;
+      const label = name[0].toUpperCase() + name.slice(1);
+      const photos = PHOTOS[name] || [];
+      if (!photos.length) return;
+
+      viewer.tabIndex = 0;
+      viewer.setAttribute("aria-label", `${label} photos`);
+      viewer.innerHTML = `
+        <div class="viewer-inner">
+          <div class="stage"><img alt=""></div>
+          <button class="arrow prev" aria-label="Previous photo"><img src="images/arrow-left.png" alt=""></button>
+          <button class="arrow next" aria-label="Next photo"><img src="images/arrow-right.png" alt=""></button>
+          <p class="count" aria-live="polite"></p>
+        </div>`;
+
+      const img = viewer.querySelector(".stage img");
+      const count = viewer.querySelector(".count");
+
+      let current = -1;
+      function show(i) {
+        i = (i + photos.length) % photos.length;  // wrap around at the ends
+        if (i === current) return;
+        const first = current === -1;
+        current = i;
+        const swap = () => {
+          img.onload = () => img.classList.remove("fading");
+          img.src = photos[i].src;
+          img.alt = `${label} photo ${i + 1} of ${photos.length}`;
+        };
+        if (first) swap();
+        else {
+          img.classList.add("fading");
+          setTimeout(swap, 150);
+        }
+        count.textContent = `${i + 1} / ${photos.length}`;
+        [i + 1, i - 1].forEach(n => { new Image().src = photos[(n + photos.length) % photos.length].src; });
+      }
+
+      viewer.querySelector(".prev").addEventListener("click", () => show(current - 1));
+      viewer.querySelector(".next").addEventListener("click", () => show(current + 1));
+      viewer.addEventListener("keydown", e => {
+        if (e.key === "ArrowLeft") { e.preventDefault(); show(current - 1); }
+        if (e.key === "ArrowRight") { e.preventDefault(); show(current + 1); }
+      });
+
+      show(0);
+    });
+  </script>
+</body>
+
+</html>

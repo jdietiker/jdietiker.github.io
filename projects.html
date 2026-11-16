@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Projects</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Averia+Serif+Libre:ital,wght@0,300;0,400;0,700;1,400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 40px 16px;
+      font-family: "Averia Serif Libre", Georgia, serif;
+      background: #f4f4f5;
+      color: #18181b;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 64px;
+    }
+
+    .group {
+      max-width: 1200px;
+      margin: 56px auto 0;
+    }
+
+    .group>h2 {
+      margin: 0 0 64px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #18181b;
+      letter-spacing: 3px;
+    }
+
+    /* big title on the left, demo on the right */
+    :root {
+      --title-col: 480px;
+      /* width of the title column */
+      --demo-col: 640px;
+      /* width of the demo column */
+    }
+
+    .project {
+      display: grid;
+      grid-template-columns: minmax(0, var(--title-col)) minmax(0, var(--demo-col));
+      justify-content: center;
+      justify-items: start;
+      align-items: center;
+      gap: 0px;
+      margin: 0 0 120px;
+    }
+
+    .project h3 {
+      margin: 0;
+      font-size: 64px;
+      line-height: 1.05;
+      overflow-wrap: anywhere;
+    }
+
+    .project .subtitle {
+      margin: 12px 0 0;
+      max-width: 22ch;
+      font-size: 20px;
+      line-height: 1.35;
+      color: #52525b;
+    }
+
+    /* longer description under a project's subtitle */
+    .project .details {
+      max-width: 40ch;
+      margin-top: 20px;
+      padding-right: 32px;
+      font-size: 17px;
+      line-height: 1.6;
+      color: #3f3f46;
+    }
+
+    .project .details p {
+      margin: 0 0 12px;
+    }
+
+    /* frame for each demo */
+    .project iframe {
+      display: block;
+      justify-self: center;
+      max-width: 100%;
+      border: 0;
+      border-radius: 12px;
+    }
+
+    #monitrs {
+      width: 640px;
+      height: 732px;
+    }
+
+    #punchcard {
+      width: 460px;
+      height: 350px;
+    }
+
+    #goodmorning {
+      width: 400px;
+      height: 700px;
+    }
+
+    #ocaml {
+      width: 475px;
+      height: 520px;
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="site-nav" aria-label="Site">
+    <a class="hl" href="index.html">home</a>
+    <a class="hl" href="experience.html">experience</a>
+    <a class="hl" href="projects.html" aria-current="page">projects</a>
+    <a class="hl" href="photography.html">photography</a>
+  </nav>
+  <h1 class="page-title"><span class="hl typebox"><span id="typed">projects</span></span></h1>
+
+  <section class="group">
+    <h2>RESEARCH</h2>
+
+    <div class="project">
+      <div>
+        <h3>MONITRS</h3>
+        <p class="subtitle">Multi-temporal observation of natural disasters</p>
+        <div class="details">
+          <p>At the Cornell Graphics and Vision Lab, we're currently developing a benchmark for machine learning models
+            to improve monitoring of natural
+            disaster
+            progression with satellite imagery. Take a look at some of the data that we are using!</p>
+        </div>
+      </div>
+      <iframe id="monitrs" src="monitrs_sample/index.html" title="MONITRS samples"></iframe>
+    </div>
+  </section>
+
+  <section class="group">
+    <h2>PERSONAL</h2>
+
+    <div class="project">
+      <div>
+        <h3>Punch Bunch</h3>
+        <p class="subtitle">Digital punch cards for building habits</p>
+      </div>
+      <iframe id="punchcard" src="punchcard_sample/index.html" title="Punch Bunch"></iframe>
+    </div>
+
+    <div class="project">
+      <div>
+        <h3>Good Morning</h3>
+        <p class="subtitle">Weather app that sends you the weather every morning</p>
+      </div>
+      <iframe id="goodmorning" src="good_morning_sample/index.html" title="Good Morning"></iframe>
+    </div>
+
+    <div class="project">
+      <div>
+        <h3>SCRABBLE!</h3>
+        <p class="subtitle">Scrabble, written in OCaml for CS 3110: Data Structures and Functional Programming
+        </p>
+      </div>
+      <iframe id="ocaml" src="ocaml.html" title="SCRABBLE!"></iframe>
+    </div>
+  </section>
+  <script src="js/typer.js"></script>
+  <script>
+    // title box phrases
+    startTyper("typed", ["projects", "MONITRS", "Punch Bunch", "Good Morning", "SCRABBLE!"]);
+  </script>
+</body>
+
+</html>

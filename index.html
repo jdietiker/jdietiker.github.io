@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Averia+Serif+Libre:ital,wght@0,300;0,400;0,700;1,400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+  <style>
+    body {
+      box-sizing: border-box;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin: 0;
+      padding: 120px 16px 60px;
+      font-family: "Averia Serif Libre", Georgia, serif;
+      background: #f4f4f5;
+      color: #18181b;
+    }
+
+    main {
+      width: fit-content;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* "hi, i'm [box]" */
+    .intro {
+      margin: 0 0 40px;
+      text-align: right;
+      font-size: 64px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .bio {
+      margin: 0;
+      max-width: 620px;
+      font-size: 22px;
+      line-height: 1.8;
+    }
+
+    .socials {
+      display: flex;
+      justify-content: flex-end;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .socials img {
+      display: block;
+      width: 36px;
+      height: 36px;
+      transition: transform .15s ease;
+    }
+
+    .socials a:hover img,
+    .socials a:focus-visible img {
+      transform: translateY(-2px) scale(1.08);
+    }
+
+    /* to-do list on the left, paragraph on the right */
+    .row {
+      display: grid;
+      grid-template-columns: auto auto;
+      justify-content: end;
+      gap: 64px;
+      align-items: start;
+    }
+
+    /* notebook paper */
+    .todo {
+      --line: 51px;
+      box-sizing: border-box;
+      width: 320px;
+      aspect-ratio: 600 / 592;
+      padding: 0 20px 0 58px;
+      /* left padding clears the red margin line */
+      background: url("images/paper.png") center / contain no-repeat;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .15));
+    }
+
+    .todo h2 {
+      height: 92px;
+      margin: 0 -20px 0 -58px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 3px;
+      box-sizing: border-box;
+      font-size: 22px;
+      letter-spacing: 1px;
+    }
+
+    .todo ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .todo li {
+      height: var(--line);
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: 4px;
+      box-sizing: border-box;
+      font-size: 22px;
+    }
+
+    /* links in todo */
+    .todo a {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* checkbox */
+    .check {
+      flex: none;
+      width: 0.8em;
+      height: 0.8em;
+      border: 2px solid #18181b;
+      border-radius: 3px;
+    }
+
+    /* scribble drawn across the checkbox and word on hover, left to right */
+    .todo a::after {
+      content: "";
+      position: absolute;
+      left: -8px;
+      right: -8px;
+      top: 50%;
+      height: 0.7em;
+      transform: translateY(-50%);
+      background: url("images/scribble.png") center / 100% 100% no-repeat;
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path .35s ease;
+      pointer-events: none;
+    }
+
+    .todo a:hover::after,
+    .todo a:focus-visible::after {
+      clip-path: inset(0 0 0 0);
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1 class="intro">hi, i'm <span class="hl typebox"><span id="typed">jasmine dietiker!</span></span></h1>
+
+    <div class="row">
+      <nav class="todo" aria-label="Site sections">
+        <h2>TO DO:</h2>
+        <ul>
+          <li><a href="experience.html"><span class="check" aria-hidden="true"></span>Timeline</a></li>
+          <li><a href="projects.html"><span class="check" aria-hidden="true"></span>Projects</a></li>
+          <li><a href="photography.html"><span class="check" aria-hidden="true"></span>Photography</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <p class="bio">
+          i’m a senior at Cornell University studying
+          <a class="hl" href="projects.html">computer science</a>
+          and minoring in law & society with an interest in machine learning for environmental sustainability. my
+          <a class="hl" href="experience.html">experience</a>
+          ranges from building full-stack applications and AI-powered tools to developing large-scale data pipelines and
+          researching machine learning applications for satellite imagery. in my free time, i love to cook, crochet, and
+          <a class="hl" href="photography.html">travel</a>!
+        </p>
+
+        <div class="socials">
+          <a href="https://www.linkedin.com/in/jasmine-dietiker/" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <img src="images/logo-linkedin.png" alt="LinkedIn">
+          </a>
+          <a href="https://github.com/jdietiker" target="_blank" rel="noopener" aria-label="GitHub">
+            <img src="images/logo-github.png" alt="GitHub">
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/typer.js"></script>
+  <script>
+    startTyper("typed", [
+      "jasmine dietiker!",
+      "a software engineer",
+      "an AI/ML engineer",
+      "a data engineer",
+      "a UI/UX designer",
+      "an ML researcher",
+      "a student",
+      "a coffee enthusiast",
+      "a coding instructor",
+    ]);
+  </script>
+</body>
+
+</html>

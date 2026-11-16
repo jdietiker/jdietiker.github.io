@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SCRABBLE!</title>
+  <style>
+    :root {
+      --page: #ecebe8;
+      --chrome-top: #ececec;
+      --chrome-bottom: #dcdcdc;
+      --chrome-line: #b9b9b9;
+      --title: #4d4d4d;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --page: #1d1d1f;
+        --chrome-top: #3a3a3c;
+        --chrome-bottom: #2f2f31;
+        --chrome-line: #111;
+        --title: #d0d0d0;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --page: #1d1d1f;
+      --chrome-top: #3a3a3c;
+      --chrome-bottom: #2f2f31;
+      --chrome-line: #111;
+      --title: #d0d0d0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background: var(--page);
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    /* macOS-style window */
+    .window {
+      width: 601px;
+      max-width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 0 0 0.5px rgba(0, 0, 0, .35), 0 20px 50px rgba(0, 0, 0, .28), 0 4px 12px rgba(0, 0, 0, .15);
+    }
+
+    .titlebar {
+      position: relative;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(var(--chrome-top), var(--chrome-bottom));
+      border-bottom: 1px solid var(--chrome-line);
+      user-select: none;
+    }
+
+    .lights {
+      position: absolute;
+      left: 10px;
+      top: 0;
+      bottom: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .light {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 0.5px solid rgba(0, 0, 0, .18);
+      display: grid;
+      place-items: center;
+      font-size: 9px;
+      line-height: 1;
+      font-weight: 700;
+      color: transparent;
+    }
+
+    .lights:hover .light {
+      color: rgba(0, 0, 0, .55);
+    }
+
+    .close { background: #ff5f57; }
+    .min   { background: #febc2e; }
+    .max   { background: #28c840; }
+
+    .title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--title);
+    }
+
+    .window img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="window" aria-label="SCRABBLE! window">
+    <div class="titlebar">
+      <div class="lights" aria-hidden="true">
+        <span class="light close">×</span>
+        <span class="light min">−</span>
+        <span class="light max">+</span>
+      </div>
+      <span class="title">SCRABBLE!</span>
+    </div>
+    <img src="images/scrabble.gif" alt="Scrabble animation">
+  </div>
+</body>
+
+</html>

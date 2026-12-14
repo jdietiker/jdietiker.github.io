@@ -78,16 +78,114 @@
       text-align: right;
     }
 
-    .job img {
-      width: 100%;
-      height: 300px;
+    /* photo, with a sheet of paper + description that appear on hover */
+    .photo {
+      --photo-h: 300px;
+      /* how see-through the paper is: 0 = invisible, 1 = solid */
+      --cover-opacity: 0.85;
+      position: relative;
+      height: var(--photo-h);
       border-radius: 12px;
+      overflow: hidden;
+      /* sizing */
+      container-type: inline-size;
+    }
+
+    .photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
+    }
+
+    .cover {
+      /* the paper sheet's width */
+      --sheet: max(100cqw, calc(var(--photo-h) * 1055 / 693));
+      /* screen pixels */
+      --k: calc(var(--sheet) / 1055);
+      /* gap between the ruled lines*/
+      --line: calc(var(--k) * 77.2);
+      /* font follows the photo's width */
+      --font: calc(100cqw * 0.0455);
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity .3s ease;
+    }
+
+    .photo:hover .cover,
+    .photo:focus-visible .cover {
+      opacity: 1;
+    }
+
+    .photo:focus-visible {
+      outline: 3px solid #6d6aa8;
+      outline-offset: 3px;
+    }
+
+    /* paper size */
+    .cover::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: var(--sheet);
+      aspect-ratio: 1055 / 693;
+      transform: translate(-50%, -50%);
+      background: url("images/cover2.png") 35.03% 50.11% / calc(100% * 1920 / 1055) auto no-repeat;
+      opacity: var(--cover-opacity);
+    }
+
+    /* text written on lined paper */
+    .cover p {
+      position: absolute;
+      /* side margins */
+      left: 9cqw;
+      right: 5cqw;
+      /* --skip-lines centers text */
+      top: calc(var(--photo-h) / 2 - var(--k) * 189.5 - var(--line) / 2 - var(--font) * 0.45 + var(--skip-lines, 0) * var(--line));
+      margin: 0;
+      font-size: var(--font);
+      line-height: var(--line);
+      text-align: center;
     }
 
     .job h2 {
       margin: 0 0 16px;
       font-size: 2rem;
+    }
+
+    /* text-only milestone with date */
+    .milestone {
+      position: relative;
+      margin-bottom: 32px;
+    }
+
+    .milestone::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: -20px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #18181b;
+      transform: translate(-50%, -50%);
+    }
+
+    .milestone .when {
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .milestone p {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .timeline> :last-child {
+      margin-bottom: 0;
     }
 
     .skills {
@@ -102,7 +200,8 @@
 <body>
   <div class="corner">
     <div class="envelope-nav">
-      <button class="envelope" type="button" aria-expanded="false" aria-controls="site-todo" aria-label="Open to-do list">
+      <button class="envelope" type="button" aria-expanded="false" aria-controls="site-todo"
+        aria-label="Open to-do list">
         <img class="env-closed" src="images/envelop%20closed.png" alt="">
         <img class="env-open" src="images/envelope%20open.png" alt="">
       </button>
@@ -122,7 +221,14 @@
   <div class="timeline">
     <section class="job">
       <span class="when"><b>United Airlines</b><br>2026</span>
-      <img src="images/experience-united-2026.jpg" alt="United">
+      <div class="photo" tabindex="0">
+        <img src="images/experience-united-2026.jpg" alt="United">
+        <div class="cover">
+          <p>My first time owning an AI product end to end! I loved having the freedom to design my own idea, work
+            directly with aircraft technicians, and turn their feedback into a better product. Knowing it could save
+            them hours of work every day made it so rewarding.</p>
+        </div>
+      </div>
       <div>
         <h2>AI/ML Engineer Intern</h2>
         <div class="skills">
@@ -133,9 +239,20 @@
       </div>
     </section>
 
+    <section class="milestone">
+      <span class="when">April 2026</span>
+      <p>Received the Bowers CIS Academic Excellence &amp; Innovation Award!</p>
+    </section>
+
     <section class="job">
       <span class="when"><b>Kayrros</b><br>2026</span>
-      <img src="images/experience-kayrros.jpg" alt="Kayrros">
+      <div class="photo" tabindex="0">
+        <img src="images/experience-kayrros.jpg" alt="Kayrros">
+        <div class="cover" style="--skip-lines: 1">
+          <p>My first time working abroad and at a startup! Experiencing a new work culture in another language taught
+            me so much about communication and gave me a new perspective on CS.</p>
+        </div>
+      </div>
       <div>
         <h2>Junior Data Engineer</h2>
         <div class="skills">
@@ -146,9 +263,21 @@
       </div>
     </section>
 
+    <section class="milestone">
+      <span class="when">January 2026</span>
+      <p>Moved to Paris, France, for half a year!</p>
+    </section>
+
     <section class="job">
       <span class="when"><b>Cornell Graphics and Vision Lab</b><br>2025</span>
-      <img src="images/experience-cornell.jpg" alt="Research">
+      <div class="photo" tabindex="0">
+        <img src="images/experience-cornell.jpg" alt="Research">
+        <div class="cover">
+          <p>I've learned so much from my mentors and lab group meetings, while getting to forge my own direction in
+            research. Seeing that my work can make a direct impact, like using satellite imagery to support disaster
+            recovery, is especially important to me!</p>
+        </div>
+      </div>
       <div>
         <h2>Research Assistant</h2>
         <div class="skills">
@@ -160,7 +289,13 @@
 
     <section class="job">
       <span class="when"><b>United Airlines</b><br>2025</span>
-      <img src="images/experience-united-2025.jpg" alt="United">
+      <div class="photo" tabindex="0">
+        <img src="images/experience-united-2025.jpg" alt="United">
+        <div class="cover">
+          <p>My first internship in industry! I learned to work in large codebases with a big team and prototyped a new
+            web application for tracking flight profitability. I also loved traveling and flew 47,000 miles!</p>
+        </div>
+      </div>
       <div>
         <h2>Full-Stack Software Engineer Intern</h2>
         <div class="skills">
@@ -169,6 +304,16 @@
           <span class="hl">AWS</span>
         </div>
       </div>
+    </section>
+
+    <section class="milestone">
+      <span class="when">May 2025</span>
+      <p>Presented my research on AI's impact on the workforce at LinkedIn's NYC headquarters!</p>
+    </section>
+
+    <section class="milestone">
+      <span class="when">August 2023</span>
+      <p>Began my first year at Cornell University!</p>
     </section>
   </div>
 

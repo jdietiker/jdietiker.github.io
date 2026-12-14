@@ -115,12 +115,23 @@
 </head>
 
 <body>
-  <nav class="site-nav" aria-label="Site">
-    <a class="hl" href="index.html">home</a>
-    <a class="hl" href="experience.html">experience</a>
-    <a class="hl" href="projects.html" aria-current="page">projects</a>
-    <a class="hl" href="photography.html">photography</a>
-  </nav>
+  <div class="corner">
+    <div class="envelope-nav">
+      <button class="envelope" type="button" aria-expanded="false" aria-controls="site-todo" aria-label="Open to-do list">
+        <img class="env-closed" src="images/envelop%20closed.png" alt="">
+        <img class="env-open" src="images/envelope%20open.png" alt="">
+      </button>
+      <nav class="todo" id="site-todo" aria-label="Site sections">
+        <ul>
+          <li><a href="index.html"><span class="check" aria-hidden="true"></span>home</a></li>
+          <li><a href="projects.html"><span class="check" aria-hidden="true"></span>projects</a></li>
+          <li><a href="experience.html"><span class="check" aria-hidden="true"></span>experience</a></li>
+          <li><a href="photography.html"><span class="check" aria-hidden="true"></span>photography</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
   <h1 class="page-title"><span class="hl typebox"><span id="typed">projects</span></span></h1>
 
   <section class="group">
@@ -170,6 +181,7 @@
     </div>
   </section>
   <script src="js/typer.js"></script>
+  <script src="js/todo.js"></script>
   <script>
     // title box phrases
     startTyper("typed", ["projects", "MONITRS", "Punch Bunch", "Good Morning", "SCRABBLE!"]);

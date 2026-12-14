@@ -61,15 +61,205 @@ a.hl:focus-visible {
   }
 }
 
-/* top-left navigation on the inner pages */
-.site-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  font-size: 18px;
+/* top-left corner of the inner pages: the envelope */
+.corner {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  z-index: 10;
 }
 
-/* the page you're on is slightly darker */
-.site-nav a[aria-current="page"] {
-  filter: brightness(0.8);
+/* add padding for to-do list at top */
+body:has(.corner) {
+  padding-top: 80px;
+}
+
+/* below this width the centered title would sit beside the paper, so it
+   moves down below it instead */
+@media (max-width: 1280px) {
+  body:has(.corner) {
+    padding-top: 210px;
+  }
+}
+
+.envelope-nav {
+  position: relative;
+}
+
+/* spacing for envelope */
+.envelope {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: transform .15s ease;
+}
+
+.envelope:hover,
+.envelope:focus-visible {
+  transform: translateY(-2px) rotate(-2deg);
+}
+
+.envelope img {
+  display: block;
+  width: 120px;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .15));
+}
+
+.envelope .env-open,
+.envelope-nav.open .env-closed {
+  display: none;
+}
+
+.envelope-nav.open .env-open {
+  display: block;
+}
+
+/* to-do list slides out to the right of the envelope when it's opened */
+.envelope-nav .todo {
+  --w: 240px;
+  position: absolute;
+  top: 8px;
+  /* gap between envelope and paper */
+  left: 100%;
+  aspect-ratio: 965 / 879;
+  padding: calc(var(--w) * 152 / 965) 0 0 calc(var(--w) * 165 / 965);
+  background: url("../images/scrap8.png") no-repeat;
+  background-size: calc(var(--w) * 1920 / 965) auto;
+  background-position: calc(var(--w) * -169 / 965) calc(var(--w) * -103 / 965);
+  font-size: calc(var(--w) * 0.08);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-24px) rotate(-3deg);
+  transform-origin: left center;
+  transition: opacity .25s ease, transform .25s ease, visibility .25s;
+}
+
+.envelope-nav .todo li {
+  height: calc(var(--w) * 145 / 965);
+}
+
+.envelope-nav.open .todo {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+/* to-do list on notebook paper */
+.todo {
+  --w: 320px;
+  box-sizing: border-box;
+  width: var(--w);
+  aspect-ratio: 600 / 592;
+  padding: 0 calc(var(--w) * 20 / 320) 0 calc(var(--w) * 58 / 320);
+  /* left padding for red line */
+  background: url("../images/paper.png") center / contain no-repeat;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .15));
+  font-size: calc(var(--w) * 22 / 320);
+}
+
+.todo h2 {
+  height: calc(var(--w) * 92 / 320);
+  margin: 0 calc(var(--w) * -20 / 320) 0 calc(var(--w) * -58 / 320);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 3px;
+  box-sizing: border-box;
+  font-size: 1em;
+  letter-spacing: 1px;
+}
+
+.todo ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.todo li {
+  height: calc(var(--w) * 51 / 320);
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 4px;
+  box-sizing: border-box;
+}
+
+/* links in todo */
+.todo a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  /* blue pen ink for the links */
+  color: #34479a;
+  text-decoration: none;
+}
+
+/* checkbox */
+.todo .check {
+  flex: none;
+  width: 0.8em;
+  height: 0.8em;
+  border: 2px solid #18181b;
+  border-radius: 3px;
+}
+
+/* scribble drawn across the checkbox and word on hover, left to right */
+.todo a::after {
+  content: "";
+  position: absolute;
+  left: -8px;
+  right: -8px;
+  top: 50%;
+  height: 0.7em;
+  transform: translateY(-50%);
+  background: url("../images/scribble.png") center / 100% 100% no-repeat;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path .35s ease;
+  pointer-events: none;
+}
+
+.todo a:hover::after,
+.todo a:focus-visible::after {
+  clip-path: inset(0 0 0 0);
+}
+
+/* checkmark for already visited pages */
+.todo .check {
+  position: relative;
+}
+
+.todo a.done .check::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2.4em;
+  aspect-ratio: 463 / 350;
+  transform: translate(-45%, -60%) rotate(var(--tilt, 0deg));
+  background: url("../images/checkmark.png") center / contain no-repeat;
+  pointer-events: none;
+}
+
+/* tilt for each checkmark */
+.todo li:nth-child(4n+1) {
+  --tilt: -12deg;
+}
+
+.todo li:nth-child(4n+2) {
+  --tilt: 7deg;
+}
+
+.todo li:nth-child(4n+3) {
+  --tilt: -3deg;
+}
+
+.todo li:nth-child(4n+4) {
+  --tilt: 14deg;
+}
+
+/* page loads with the list already open */
+.envelope-nav.no-anim .todo {
+  transition: none;
 }

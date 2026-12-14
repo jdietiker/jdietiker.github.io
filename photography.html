@@ -132,14 +132,24 @@
 </head>
 
 <body>
-  <nav class="site-nav" aria-label="Site">
-    <a class="hl" href="index.html">home</a>
-    <a class="hl" href="experience.html">experience</a>
-    <a class="hl" href="projects.html">projects</a>
-    <a class="hl" href="photography.html" aria-current="page">photography</a>
-  </nav>
+  <div class="corner">
+    <div class="envelope-nav">
+      <button class="envelope" type="button" aria-expanded="false" aria-controls="site-todo" aria-label="Open to-do list">
+        <img class="env-closed" src="images/envelop%20closed.png" alt="">
+        <img class="env-open" src="images/envelope%20open.png" alt="">
+      </button>
+      <nav class="todo" id="site-todo" aria-label="Site sections">
+        <ul>
+          <li><a href="index.html"><span class="check" aria-hidden="true"></span>home</a></li>
+          <li><a href="projects.html"><span class="check" aria-hidden="true"></span>projects</a></li>
+          <li><a href="experience.html"><span class="check" aria-hidden="true"></span>experience</a></li>
+          <li><a href="photography.html"><span class="check" aria-hidden="true"></span>photography</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
 
-  <h1 class="page-title"><span class="hl typebox"><span id="typed">Photography</span></span></h1>
+  <h1 class="page-title"><span class="hl typebox"><span id="typed">photography</span></span></h1>
 
   <section class="album">
     <h2>Paris</h2>
@@ -155,8 +165,9 @@
 
   <script src="js/photos.js"></script>
   <script src="js/typer.js"></script>
+  <script src="js/todo.js"></script>
   <script>
-    startTyper("typed", ["Photography", "Travel"]);
+    startTyper("typed", ["photography", "travel"]);
 
     // Build each gallery from photo list in js/photos.js
     document.querySelectorAll(".viewer").forEach(viewer => {

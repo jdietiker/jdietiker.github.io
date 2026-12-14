@@ -63,7 +63,8 @@
 
     .project .subtitle {
       margin: 12px 0 0;
-      max-width: 22ch;
+      contain: inline-size;
+      text-wrap: balance;
       font-size: 20px;
       line-height: 1.35;
       color: #52525b;
@@ -81,6 +82,11 @@
 
     .project .details p {
       margin: 0 0 12px;
+    }
+
+    /* center text block*/
+    .project>div {
+      justify-self: center;
     }
 
     /* frame for each demo */
@@ -117,7 +123,8 @@
 <body>
   <div class="corner">
     <div class="envelope-nav">
-      <button class="envelope" type="button" aria-expanded="false" aria-controls="site-todo" aria-label="Open to-do list">
+      <button class="envelope" type="button" aria-expanded="false" aria-controls="site-todo"
+        aria-label="Open to-do list">
         <img class="env-closed" src="images/envelop%20closed.png" alt="">
         <img class="env-open" src="images/envelope%20open.png" alt="">
       </button>
@@ -174,7 +181,7 @@
     <div class="project">
       <div>
         <h3>SCRABBLE!</h3>
-        <p class="subtitle">Scrabble, written in OCaml for CS 3110: Data Structures and Functional Programming
+        <p class="subtitle">Scrabble, written in OCaml for CS&nbsp;3110: Data Structures and Functional Programming
         </p>
       </div>
       <iframe id="ocaml" src="ocaml.html" title="SCRABBLE!"></iframe>

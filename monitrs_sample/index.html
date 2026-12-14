@@ -158,7 +158,50 @@
       display: flex;
       gap: 8px;
       align-items: center;
-      margin: 8px 0 2px;
+      margin: 6px 0 0;
+    }
+
+    .icon-btn {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--panel);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .icon-btn:hover:not(:disabled) {
+      background: var(--bg);
+    }
+
+    .icon-btn:disabled {
+      opacity: .4;
+      cursor: default;
+    }
+
+    .icon-btn svg {
+      width: 12px;
+      height: 12px;
+      fill: currentColor;
+    }
+
+    .icon-btn .chev {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    #play[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
     }
 
     input[type=range] {
@@ -218,7 +261,25 @@
         <span class="pill" id="viewTag"></span>
       </div>
       <div class="controls">
+        <button class="icon-btn" id="play" type="button" aria-label="Play" aria-pressed="false" title="Play (space)">
+          <svg id="playIcon" viewBox="0 0 12 12" aria-hidden="true">
+            <path d="M3 1.5v9l7.5-4.5z" />
+          </svg>
+          <svg id="pauseIcon" viewBox="0 0 12 12" aria-hidden="true" hidden>
+            <path d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z" />
+          </svg>
+        </button>
+        <button class="icon-btn" id="prev" type="button" aria-label="Previous image" title="Previous (←)">
+          <svg viewBox="0 0 12 12" aria-hidden="true">
+            <path class="chev" d="M7.5 2 3.5 6l4 4" />
+          </svg>
+        </button>
         <input type="range" id="slider" min="0" value="0" aria-label="Image date">
+        <button class="icon-btn" id="next" type="button" aria-label="Next image" title="Next (→)">
+          <svg viewBox="0 0 12 12" aria-hidden="true">
+            <path class="chev" d="M4.5 2l4 4-4 4" />
+          </svg>
+        </button>
         <span class="count" id="count"></span>
       </div>
       <div class="selectors">
@@ -511,6 +572,7 @@
       $('place').textContent = sample.place;
       $('place').title = sample.place;
       $('slider').max = sample.frames.length - 1;
+      setPlaying(false);
       show(0);
     }
 
@@ -532,14 +594,43 @@
       if (src) { $('img').src = src; $('img').alt = `${sample.label}, ${view}, ${f.date}`; }
       $('date').textContent = f.date;
       $('count').textContent = `${j + 1} / ${sample.frames.length}`;
+      $('prev').disabled = j === 0;
+      $('next').disabled = j === sample.frames.length - 1;
     }
 
     function step(d) { const j = k + d; if (j >= 0 && j < sample.frames.length) show(j); }
 
-    $('slider').oninput = e => show(+e.target.value);
+    // time between images
+    const PLAY_MS = 1000;
+    let timer = null;
+
+    function setPlaying(on) {
+      clearInterval(timer);
+      timer = on ? setInterval(() => show((k + 1) % sample.frames.length), PLAY_MS) : null;
+      $('play').setAttribute('aria-pressed', on);
+      $('play').setAttribute('aria-label', on ? 'Pause' : 'Play');
+      $('play').title = on ? 'Pause (space)' : 'Play (space)';
+      $('playIcon').hidden = on;
+      $('pauseIcon').hidden = !on;
+    }
+
+    function togglePlay() {
+      if (!timer && k === sample.frames.length - 1) show(0);  // restart from the beginning
+      setPlaying(!timer);
+    }
+
+    // manual navigation pauses playback
+    function manual(fn) { return (...a) => { setPlaying(false); fn(...a); }; }
+
+    $('play').onclick = togglePlay;
+    $('prev').onclick = manual(() => step(-1));
+    $('next').onclick = manual(() => step(1));
+    $('slider').oninput = manual(e => show(+e.target.value));
     document.addEventListener('keydown', e => {
-      if (e.target === $('slider')) return;  // the slider already handles its own arrow keys
-      if (e.key === 'ArrowLeft') step(-1);
+      if (e.key === ' ' && e.target.tagName !== 'BUTTON') { e.preventDefault(); togglePlay(); return; }
+      if (e.target === $('slider')) return;  // the slider already handles arrow keys
+      if (e.key === 'ArrowLeft') manual(step)(-1);
+      else if (e.key === 'ArrowRight') manual(step)(1);
       else if (e.key === 'ArrowRight') step(1);
       else if (/^[1-9]$/.test(e.key) && VIEWS[+e.key - 1]) selectView(VIEWS[+e.key - 1].key);
     });

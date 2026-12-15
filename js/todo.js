@@ -2,6 +2,7 @@
 
 const VISITED_KEY = "todo-visited";
 const OPEN_KEY = "todo-open";
+const CLICKED_KEY = "envelope-clicked";
 
 // one name per page
 function pageName(path) {
@@ -30,6 +31,10 @@ document.querySelectorAll(".todo a").forEach(a => {
 // envelope: click to open, click again to close
 document.querySelectorAll(".envelope-nav").forEach(nav => {
   const btn = nav.querySelector(".envelope");
+  const hint = nav.querySelector(".envelope-hint");
+
+  // "click here!" shows until the envelope has been clicked once
+  if (hint) hint.hidden = load(CLICKED_KEY, false);
 
   function setOpen(open) {
     nav.classList.toggle("open", open);
@@ -43,5 +48,9 @@ document.querySelectorAll(".envelope-nav").forEach(nav => {
   setOpen(load(OPEN_KEY, false));
   requestAnimationFrame(() => requestAnimationFrame(() => nav.classList.remove("no-anim")));
 
-  btn.addEventListener("click", () => setOpen(!nav.classList.contains("open")));
+  btn.addEventListener("click", () => {
+    setOpen(!nav.classList.contains("open"));
+    save(CLICKED_KEY, true);
+    if (hint) hint.hidden = true;
+  });
 });

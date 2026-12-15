@@ -116,6 +116,35 @@ body:has(.corner) {
   display: block;
 }
 
+/* small gray hint text for nav bar */
+.hint {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: #71717a;
+  text-align: center;
+}
+
+/* home page hint with arrow */
+.todo-hint {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  margin-top: 0;
+  padding-right: 8px;
+}
+
+.todo-hint img {
+  width: 50px;
+  margin: 0 calc(56px * -79 / 463 + 4px) -6px calc(56px * -37 / 463);
+  transform: rotate(25deg);
+}
+
+.envelope-hint {
+  width: 120px;
+  margin-top: -4px;
+  white-space: nowrap;
+}
+
 /* to-do list slides out to the right of the envelope when it's opened */
 .envelope-nav .todo {
   --w: 240px;
@@ -138,6 +167,8 @@ body:has(.corner) {
 
 .envelope-nav .todo li {
   height: calc(var(--w) * 145 / 965);
+  align-items: flex-end;
+  padding-bottom: 4px;
 }
 
 .envelope-nav.open .todo {
@@ -151,21 +182,22 @@ body:has(.corner) {
   --w: 320px;
   box-sizing: border-box;
   width: var(--w);
-  aspect-ratio: 600 / 592;
-  padding: 0 calc(var(--w) * 20 / 320) 0 calc(var(--w) * 58 / 320);
-  /* left padding for red line */
-  background: url("../images/paper.png") center / contain no-repeat;
+  aspect-ratio: 1503 / 1362;
+  padding: calc(var(--w) * 199 / 1503) calc(var(--w) * 20 / 320) 0 calc(var(--w) * 58 / 320);
+  background: url("../images/paper_2.png") no-repeat;
+  background-size: calc(var(--w) * 1920 / 1503) auto;
+  background-position: calc(var(--w) * -208 / 1503) calc(var(--w) * -257 / 1503);
   filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .15));
   font-size: calc(var(--w) * 22 / 320);
 }
 
 .todo h2 {
-  height: calc(var(--w) * 92 / 320);
+  height: calc(var(--w) * 240 / 1503);
   margin: 0 calc(var(--w) * -20 / 320) 0 calc(var(--w) * -58 / 320);
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
-  padding-bottom: 3px;
+  padding-bottom: 0;
   box-sizing: border-box;
   font-size: 1em;
   letter-spacing: 1px;
@@ -178,10 +210,9 @@ body:has(.corner) {
 }
 
 .todo li {
-  height: calc(var(--w) * 51 / 320);
+  height: calc(var(--w) * 240 / 1503);
   display: flex;
-  align-items: flex-end;
-  padding-bottom: 4px;
+  align-items: center;
   box-sizing: border-box;
 }
 
@@ -244,7 +275,7 @@ body:has(.corner) {
 
 /* tilt for each checkmark */
 .todo li:nth-child(4n+1) {
-  --tilt: -12deg;
+  --tilt: -9deg;
 }
 
 .todo li:nth-child(4n+2) {

@@ -5,7 +5,7 @@ const DELETE_MS = 50;    // time per letter backspaced
 const HOLD_MS = 4000;    // pause once a phrase is fully typed
 const EMPTY_MS = 400;    // pause when the box is empty
 
-function startTyper(id, phrases) {
+function startTyper(id, phrases, firstPhrases = []) {
   const box = document.getElementById(id);
   const wait = ms => new Promise(r => setTimeout(r, ms));
 
@@ -18,8 +18,10 @@ function startTyper(id, phrases) {
     box.parentElement.appendChild(s);
   }
 
-  // random phrase that isn't the one currently showing
+  // the first phrases in order, then random phrases
+  const queue = [...firstPhrases];
   function nextPhrase(current) {
+    if (queue.length) return queue.shift();
     let p;
     do { p = phrases[Math.floor(Math.random() * phrases.length)]; } while (p === current);
     return p;
